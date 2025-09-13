@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Quality Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="title-main">Real-time Data</h1>
+            <p id="last-updated">Connecting...</p>
+        </header>
+
+        <main id="dashboard-content" style="visibility: hidden;">
+            <div class="plates-grid">
+                <div id="ph-plate" class="plate"></div>
+                <div id="tds-plate" class="plate"></div>
+                <div id="turbidity-plate" class="plate"></div>
+                <div id="fluoride-plate" class="plate"></div>
+                <div id="nitrate-plate" class="plate"></div>
+            </div>
+
+            <div class="graph-header">
+                <h2 id="graph-title">Water Quality Trends</h2>
+                <div class="graph-controls">
+                    <div class="custom-select-wrapper">
+                        <div class="custom-select-trigger">
+                            <span>Select Parameters</span>
+                            <span class="arrow"></span>
+                        </div>
+                        <div class="custom-options">
+                            </div>
+                    </div>
+                    <span id="total-records"></span>
+                </div>
+            </div>
+
+            <div class="chart-container-single">
+                <canvas id="combinedQualityChart"></canvas>
+            </div>
+        </main>
+        
+        <div id="loading-message">
+            <h1>Loading Sensor Data...</h1>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
